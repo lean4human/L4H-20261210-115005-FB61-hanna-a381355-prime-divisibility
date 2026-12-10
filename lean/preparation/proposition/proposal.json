@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p_n$ be the $n$th prime in increasing order, with $p_1=2$.",
+      "id": "prime-index",
+      "lean_fragment": "Nat.nth Nat.Prime (n - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A source series is an ordinary formal power series $F\\in\\mathbb Q[[x]]$ satisfying\n$$\n[x^0]F=[x^1]F=1",
+      "id": "rational-source-normalization",
+      "lean_fragment": "def hannaA381355IsSource (F : PowerSeries ℚ) : Prop :=\n  PowerSeries.coeff 0 F = 1 ∧ PowerSeries.coeff 1 F = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "[x^m]F^{p_m}=0\\quad\\text{for every integer }m>1.",
+      "id": "prime-power-diagonal",
+      "lean_fragment": "∀ n : ℕ, 1 < n → PowerSeries.coeff n (F ^ hannaA381355Prime n) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $n\\ge 1$, define the A381355 term by\n$$\na(n)=[x^n]\\!\\left(x\\frac{F'(x)}{F(x)}\\right)=[x^{n-1}]\\frac{F'(x)}{F(x)}.\n$$\nHere $[x^k]$ extracts the coefficient of degree $k$ and $F'$ denotes the formal derivative. The constant coefficient $1$ makes $F$ invertible as a formal series.",
+      "id": "coefficient-of-logarithmic-derivative",
+      "lean_fragment": "PowerSeries.coeff (n - 1) (PowerSeries.derivative F * F⁻¹)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that a source series satisfying the conditions below exists.",
+      "id": "source-existence",
+      "lean_fragment": "(∃ F : PowerSeries ℚ, hannaA381355IsSource F)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Hanna’s conjecture asserts that for every such series and every integer $n>1$, its coefficient $a(n)$ is an integer multiple of $p_n$. In other words, there is a $z\\in\\mathbb Z$ such that $a(n)=p_n z$.",
+      "id": "universal-prime-divisibility",
+      "lean_fragment": "∀ F : PowerSeries ℚ, hannaA381355IsSource F →\n      ∀ n : ℕ, 1 < n →\n        ∃ z : ℤ,\n          PowerSeries.coeff (n - 1) (PowerSeries.derivative F * F⁻¹) =\n            (hannaA381355Prime n : ℚ) * (z : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e248b8f86f374d659637d1f5c2cb1a8df4cecd2b",
+  "reading": {
+    "en": {
+      "contribution": "The target states existence of a normalized rational source and integer divisibility for every such source. It represents the shifted coefficient by the formal derivative multiplied by the formal inverse.",
+      "credit": "Paul D. Hanna is credited for the conjecture in OEIS A381355 and its equivalent formulation in A381353. TrureTuring is credited for the existing formal proof at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "The defining equations use a different prime power at each degree. Hanna asks whether the logarithmic derivative of that same source carries the corresponding prime divisibility at every index above one.",
+      "statement": "Show that a source series satisfying the conditions below exists. Hanna’s conjecture asserts that for every such series and every integer $n>1$, its coefficient $a(n)$ is an integer multiple of $p_n$. In other words, there is a $z\\in\\mathbb Z$ such that $a(n)=p_n z$.",
+      "title": "Hanna’s prime-index divisibility conjecture (OEIS A381355)"
+    },
+    "zh": {
+      "contribution": "形式化目标明确要求归一化有理系数源级数存在，并要求每个这样的源级数都满足整除结论。它用形式导数乘以形式逆元来提取下标移位后的系数。",
+      "credit": "猜想及其等价表述归功于 Paul D. Hanna，见 OEIS A381355 和 A381353。已有形式证明归功于 TrureTuring，固定提交为 1161e97e2525bf5f234321685d4420c8c52f30a4。",
+      "motivation": "源级数在不同次数满足不同素数次幂的零系数条件。Hanna 问同一个源级数的对数导数系数在下标大于一时是否都具有相应的素数整除性。",
+      "statement": "证明满足下列条件的源级数存在。Hanna 猜想，对每个满足这些条件的级数及每个整数 $n>1$，$a(n)$ 都是 $p_n$ 的整数倍，即存在 $z\\in\\mathbb Z$ 使 $a(n)=p_n z$。",
+      "title": "Hanna 的对数导数系数素数整除猜想（OEIS A381355）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-115005-FB61-hanna-a381355-prime-divisibility",
+  "review_scope": {
+    "boundary_cases": "The term is defined at n equals one, where it is one, and that index is outside the divisibility assertion. The first diagonal and divisibility conditions are at degree or index two.",
+    "correspondence": {
+      "conclusion": "A source satisfying the predicate exists. For every admissible F and every n above one, an integer z satisfies a(n) = p_n z, with equality expressed in ℚ.",
+      "correspondence": "The manuscript formula shifts the coefficient by exactly one when the leading x is removed. Lean uses PowerSeries.coeff at n minus one and the formal inverse, valid by the constant term normalization.",
+      "definitions": "The prime index starts at one. F is an ordinary rational formal power series. Its sequence term is the degree-n coefficient of x times the logarithmic derivative, equivalently the degree-(n minus one) coefficient of that derivative.",
+      "hypotheses": "The source has constant and linear coefficients equal to one. For every integer m greater than one the degree-m coefficient of F raised to the m-th prime is zero.",
+      "reviewer": "site-review-lxM8x62Q6_sgX7197UzN1fsSrQCRxpemBqKLBwqTPaQ",
+      "scope": "The target concerns the canonical increasing prime schedule and linear coefficient one. A381353 COMMENTS restates it. The broader schedule and slope family and the shifted A393867 series have separate source coordinates.",
+      "source_statement": "A381355 revision 13 COMMENTS asks whether prime(n) divides a(n) for all n > 1. NAME and EXAMPLE tie this sequence to the A381353 source series."
+    },
+    "dependencies": "The source is identified by the A381355 NAME, EXAMPLE and PARI program and the companion A381353 definition. Lean uses Mathlib’s power-series operations and prime enumeration.",
+    "domains": "Indices greater than one in the integer phrasing have the same range in ℕ. The source and coefficient equality are rational, the prime is natural, and the multiplier witness is integral.",
+    "nonvacuity": "Existence is the first conjunct, so there is a source satisfying both initial values and all diagonal equations to which the universal result applies.",
+    "preparer": "site-publication-e248b8f86f374d659637d1f5c2cb1a8df4cecd2b",
+    "reviewer": "site-review-lxM8x62Q6_sgX7197UzN1fsSrQCRxpemBqKLBwqTPaQ",
+    "source_sha256": "b9f4c84545ccbc60e983fcb65256e4dace913ea0fce81e23391b7f7794ea2729",
+    "target_digest": "011e55d93c6ced8b137baa3232cd0b39648c0b0c7d6b85a666862ac7284bdaca"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A381355, revision 13, sole COMMENTS item, “Conjecture: a(n) is divisible by prime(n) for n > 1.” The NAME and the first lines of EXAMPLE identify the generating function and coefficient indexing.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna stated the conjecture in OEIS A381355 and restated it in OEIS A381353. TrureTuring proves the full statement, including existence of the normalized rational source series, in D5.S1.Recurrence.Invariants.HannaPrimeIndexLogDivisibility.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "e248b8f86f374d659637d1f5c2cb1a8df4cecd2b",
+    "sha256": "b9f4c84545ccbc60e983fcb65256e4dace913ea0fce81e23391b7f7794ea2729"
+  },
+  "source_digest": "b9f4c84545ccbc60e983fcb65256e4dace913ea0fce81e23391b7f7794ea2729",
+  "sources": {
+    "README.md": {
+      "sha256": "b9f4c84545ccbc60e983fcb65256e4dace913ea0fce81e23391b7f7794ea2729"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Derivative\nimport Mathlib.RingTheory.PowerSeries.Inverse\nimport Mathlib.NumberTheory.PrimeCounting\n\n/-- The prime index starts at one. -/\nnoncomputable def hannaA381355Prime (n : ℕ) : ℕ :=\n  Nat.nth Nat.Prime (n - 1)\n\n/-- The normalized source for OEIS A381353. -/\ndef hannaA381355IsSource (F : PowerSeries ℚ) : Prop :=\n  PowerSeries.coeff 0 F = 1 ∧ PowerSeries.coeff 1 F = 1 ∧\n    ∀ n : ℕ, 1 < n → PowerSeries.coeff n (F ^ hannaA381355Prime n) = 0\n\n/-- Source existence and Hanna's divisibility conjecture for OEIS A381355. -/\ndef wishpool_target_prop : Prop :=\n  (∃ F : PowerSeries ℚ, hannaA381355IsSource F) ∧\n    ∀ F : PowerSeries ℚ, hannaA381355IsSource F →\n      ∀ n : ℕ, 1 < n →\n        ∃ z : ℤ,\n          PowerSeries.coeff (n - 1) (PowerSeries.derivative F * F⁻¹) =\n            (hannaA381355Prime n : ℚ) * (z : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "011e55d93c6ced8b137baa3232cd0b39648c0b0c7d6b85a666862ac7284bdaca"
+  },
+  "target_id": "proposition"
+}
