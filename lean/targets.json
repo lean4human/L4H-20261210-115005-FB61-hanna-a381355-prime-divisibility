@@ -24,6 +24,30 @@
           "value": "这条猜想把同一个源级数在各次数对应的素数次幂中的零系数条件，与该级数对数导数系数的整除性联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The term is defined at n equals one, where it is one, and that index is outside the divisibility assertion. The first diagonal and divisibility conditions are at degree or index two.",
+        "correspondence": {
+          "conclusion": "A source satisfying the predicate exists. For every admissible F and every n above one, an integer z satisfies a(n) = p_n z, with equality expressed in ℚ.",
+          "correspondence": "The manuscript formula shifts the coefficient by exactly one when the leading x is removed. Lean uses PowerSeries.coeff at n minus one and the formal inverse, valid by the constant term normalization.",
+          "definitions": "The prime index starts at one. F is an ordinary rational formal power series. Its sequence term is the degree-n coefficient of x times the logarithmic derivative, equivalently the degree-(n minus one) coefficient of that derivative.",
+          "hypotheses": "The source has constant and linear coefficients equal to one. For every integer m greater than one the degree-m coefficient of F raised to the m-th prime is zero.",
+          "reviewer": "site-review-lxM8x62Q6_sgX7197UzN1fsSrQCRxpemBqKLBwqTPaQ",
+          "scope": "The target concerns the canonical increasing prime schedule and linear coefficient one. A381353 COMMENTS restates it. The broader schedule and slope family and the shifted A393867 series have separate source coordinates.",
+          "source_statement": "A381355 revision 13 COMMENTS asks whether prime(n) divides a(n) for all n > 1. NAME and EXAMPLE tie this sequence to the A381353 source series."
+        },
+        "dependencies": "The source is identified by the A381355 NAME, EXAMPLE and PARI program and the companion A381353 definition. Lean uses Mathlib’s power-series operations and prime enumeration.",
+        "domains": "Indices greater than one in the integer phrasing have the same range in ℕ. The source and coefficient equality are rational, the prime is natural, and the multiplier witness is integral.",
+        "evidence": {
+          "audit_sha256": "6cb161b50e7b701adf6318a532682b02ab693162314ca6b24023d66230cf880c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0bc89d13467ef0377b71d52b573072bfb3edd7f5765b5b88ce729300ff3c8944"
+        },
+        "nonvacuity": "Existence is the first conjunct, so there is a source satisfying both initial values and all diagonal equations to which the universal result applies.",
+        "preparer": "site-publication-e248b8f86f374d659637d1f5c2cb1a8df4cecd2b",
+        "reviewer": "site-review-lxM8x62Q6_sgX7197UzN1fsSrQCRxpemBqKLBwqTPaQ",
+        "source_sha256": "b9f4c84545ccbc60e983fcb65256e4dace913ea0fce81e23391b7f7794ea2729",
+        "target_digest": "011e55d93c6ced8b137baa3232cd0b39648c0b0c7d6b85a666862ac7284bdaca"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "e248b8f86f374d659637d1f5c2cb1a8df4cecd2b",
         "sha256": "b9f4c84545ccbc60e983fcb65256e4dace913ea0fce81e23391b7f7794ea2729"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "011e55d93c6ced8b137baa3232cd0b39648c0b0c7d6b85a666862ac7284bdaca"
     }
   }
