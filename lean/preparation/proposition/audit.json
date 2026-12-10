@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first prime is two and the prime argument at n equals one is zero. The asserted divisibility starts at n equals two.",
+      "clause": "prime-index",
+      "conclusion": "The same indexed prime is used as the power in the source equation and as the divisor in the conjecture.",
+      "definitions": "Nat.nth indexes the increasing enumeration of Nat.Prime from zero, so its argument n minus one gives the one-based nth prime.",
+      "dependencies": "Mathlib supplies Nat.Prime and Nat.nth. The rational conclusion casts the resulting natural prime into the coefficient field.",
+      "hypotheses": "The displayed prime schedule is fixed by primality and increasing order, with the first prime equal to two.",
+      "nonvacuity": "The increasing enumeration of primes gives a modulus for each of the positive degrees in question.",
+      "quantifiers": "The prime schedule is defined at each positive integer index that occurs in the source.",
+      "scope_and_credit": "The one-based schedule is Hanna’s prime(n), illustrated by prime(2) = 3 and prime(3) = 5 in A381355 EXAMPLE.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree-zero coefficient fixes the unit used for formal inversion, and the degree-one coefficient fixes the linear term.",
+      "clause": "rational-source-normalization",
+      "conclusion": "The first two conjuncts of hannaA381355IsSource encode those two initial values together with its separate diagonal condition.",
+      "definitions": "PowerSeries ℚ expresses the coefficient domain and PowerSeries.coeff extracts the coefficient of the given degree.",
+      "dependencies": "The initial values are recorded in the A381355 EXAMPLE expansion and the PARI initialization F=[1, 1].",
+      "hypotheses": "The degree-zero and degree-one coefficients are each exactly one, as initialized in the A381355 PARI program.",
+      "nonvacuity": "The outer existential requires the full predicate to be realized, including these two normalization equations.",
+      "quantifiers": "The source predicate can be evaluated on every ordinary formal power series over the rationals.",
+      "scope_and_credit": "The normalization is Hanna’s for the OEIS source. Rational coefficients allow comparison with the source inside the coefficient field.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degrees zero and one are handled by the separate initial values. The first zero-diagonal condition uses degree two and the third power.",
+      "clause": "prime-power-diagonal",
+      "conclusion": "The degree-m coefficient is zero in the indicated p_m-th power, exactly as in the A381355 NAME and EXAMPLE.",
+      "definitions": "The diagonal is the coefficient of degree m in the power of the same series F with exponent p_m.",
+      "dependencies": "The equation uses the source series, the prime-index definition and the ordinary formal power-series coefficient operation.",
+      "hypotheses": "The diagonal equation is required for each admissible source F together with the two specified initial coefficients.",
+      "nonvacuity": "The source-existence conjunct requires a series satisfying the entire infinite family of equations simultaneously.",
+      "quantifiers": "Every integer degree m strictly greater than one is covered by the natural index binder under the same bound.",
+      "scope_and_credit": "The zero-diagonal definition appears in Hanna’s A381355 NAME and EXAMPLE and is the source equation of A381353.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equals one the coefficient is the constant term of the logarithmic derivative, which is one by the normalization.",
+      "clause": "coefficient-of-logarithmic-derivative",
+      "conclusion": "The frozen Lean fragment extracts the shifted degree directly from the formal derivative multiplied by the formal inverse.",
+      "definitions": "The coefficient of degree n in x times the formal logarithmic derivative equals its degree-(n minus one) coefficient.",
+      "dependencies": "The correspondence uses the coefficient shift under multiplication by x and formal differentiation and inversion over ℚ.",
+      "hypotheses": "The normalization gives constant coefficient one, so the formal inverse F⁻¹ is the inverse of a unit.",
+      "nonvacuity": "Each admissible F gives a well-defined logarithmic derivative in PowerSeries ℚ and a term at every positive index.",
+      "quantifiers": "The sequence term is read at each positive n, with the assertion of divisibility restricted to n greater than one.",
+      "scope_and_credit": "The generating function is in A381355 NAME, and EXAMPLE and PROG give the same indexing as the Lean extraction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness satisfies both initial coefficients and the diagonal equations starting at degree two.",
+      "clause": "source-existence",
+      "conclusion": "The existential conjunct makes explicit the realization of the source that the OEIS entry uses to define its sequence.",
+      "definitions": "The witness is a PowerSeries ℚ with constant and linear coefficients one and the complete sequence of zero-diagonal equations.",
+      "dependencies": "A381355 EXAMPLE and PROG specify the implicit source by expansion and coefficient recurrence respectively.",
+      "hypotheses": "The existential is an unconditional obligation. Its witness must satisfy every defining equation stated in the manuscript.",
+      "nonvacuity": "The explicit witness ensures that the implication for all admissible series has at least one instance.",
+      "quantifiers": "The first conjunct requires the existence of a rational formal power series with the full source predicate.",
+      "scope_and_credit": "Hanna’s entry supplies the source definition. The frozen target exposes existence separately and the pinned TrureTuring result proves it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The assertion excludes n equals one, where a(1) = 1 and p_1 = 2. The first asserted case agrees with the source example a(2) = -3.",
+      "clause": "universal-prime-divisibility",
+      "conclusion": "The rational equality to the nth prime times an integer witnesses ordinary integer divisibility of the sequence term.",
+      "definitions": "The left side is the coefficient of degree n minus one in the formal logarithmic derivative of that source F.",
+      "dependencies": "The conclusion uses the same prime schedule and normalized source, with both the natural prime and integer witness cast into ℚ.",
+      "hypotheses": "Only the source predicate and the bound n greater than one are assumed. Both are exactly those in the manuscript.",
+      "nonvacuity": "The separate existential conjunct ensures there is an admissible F to which the universal assertion applies.",
+      "quantifiers": "For each admissible F and each n greater than one, an integer witness z may depend on both F and n.",
+      "scope_and_credit": "Paul D. Hanna posed the conjecture in A381355 COMMENTS. The pinned TrureTuring theorem proves the positive statement for every admissible source.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0bc89d13467ef0377b71d52b573072bfb3edd7f5765b5b88ce729300ff3c8944",
+  "repository": "lean4human/L4H-20261210-115005-FB61-hanna-a381355-prime-divisibility",
+  "reviewer_operation": "site-review-lxM8x62Q6_sgX7197UzN1fsSrQCRxpemBqKLBwqTPaQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The sole conjecture in OEIS A381355 revision 13 COMMENTS asks for prime(n) to divide a(n) for every n > 1. The NAME, OFFSET, EXAMPLE and PARI program fix the source, its first two coefficients, the diagonal equations and the index shift. The frozen manuscript states the source existence implicit in the OEIS entry and quantifies over every normalized rational realization. The integer witness in the Lean equality gives the required divisibility. A381353 revision 19 restates this same claim. The schedule and slope extension and the comparison with the distinct shifted A393867 source belong to the archival follow-up scope.",
+  "source_digest": "b9f4c84545ccbc60e983fcb65256e4dace913ea0fce81e23391b7f7794ea2729",
+  "target_id": "proposition"
+}
