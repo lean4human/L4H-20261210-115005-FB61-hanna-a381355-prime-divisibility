@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-115005-FB61-hanna-a381355-prime-divisibility",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Show that a source series satisfying the conditions below exists. Hanna’s conjecture asserts that for every such series and every integer $n>1$, its coefficient $a(n)$ is an integer multiple of $p_n$. In other words, there is a $z\\in\\mathbb Z$ such that $a(n)=p_n z$.",
+          "title": "Hanna’s prime-index divisibility conjecture (OEIS A381355)",
+          "value": "The conjecture links a zero coefficient in a different prime power at each degree to an integrality condition on the logarithmic derivative of a single source series."
+        },
+        "zh": {
+          "statement": "证明满足下列条件的源级数存在。Hanna 猜想，对每个满足这些条件的级数及每个整数 $n>1$，$a(n)$ 都是 $p_n$ 的整数倍，即存在 $z\\in\\mathbb Z$ 使 $a(n)=p_n z$。",
+          "title": "Hanna 的对数导数系数素数整除猜想（OEIS A381355）",
+          "value": "这条猜想把同一个源级数在各次数对应的素数次幂中的零系数条件，与该级数对数导数系数的整除性联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A381355, revision 13, sole COMMENTS item, “Conjecture: a(n) is divisible by prime(n) for n > 1.” The NAME and the first lines of EXAMPLE identify the generating function and coefficient indexing.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna stated the conjecture in OEIS A381355 and restated it in OEIS A381353. TrureTuring proves the full statement, including existence of the normalized rational source series, in D5.S1.Recurrence.Invariants.HannaPrimeIndexLogDivisibility.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "e248b8f86f374d659637d1f5c2cb1a8df4cecd2b",
+        "sha256": "b9f4c84545ccbc60e983fcb65256e4dace913ea0fce81e23391b7f7794ea2729"
+      },
+      "state": "preparing",
+      "target_digest": "011e55d93c6ced8b137baa3232cd0b39648c0b0c7d6b85a666862ac7284bdaca"
+    }
+  }
 }
